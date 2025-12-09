@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Calculator</title>
+</head>
+<body>
+    <div class="wrap">
+        <h1 class="casio">Casio</h1>
+        <form name="calculator">
+            <input type="text" name="display" class="display"><br>
+            <input type="button" class="button" onclick="allClear()" value="AC" id="del">
+            <input type="button" class="button" onclick="chooseOperator('%')" value="%">
+            <input type="button" class="button" value="<-">
+            <input type="button" class="button" onclick="chooseOperator('/')" value="/"><br>
+
+            <input type="button" class="button" onclick="chooseNumber('7')" value="7">
+            <input type="button" class="button" onclick="chooseNumber('8')" value="8">
+            <input type="button" class="button" onclick="chooseNumber('9')" value="9">
+            <input type="button" class="button" onclick="chooseOperator('*')" value="x"><br>
+            
+            <input type="button" class="button" onclick="chooseNumber('4')" value="4">
+            <input type="button" class="button" onclick="chooseNumber('5')" value="5">
+            <input type="button" class="button" onclick="chooseNumber('6')" value="6">
+            <input type="button" class="button" onclick="chooseOperator('-')" value="-"><br>
+            
+            
+            <input type="button" class="button" onclick="chooseNumber('1')" value="1">
+            <input type="button" class="button" onclick="chooseNumber('2')" value="2">
+            <input type="button" class="button" onclick="chooseNumber('3')" value="3">
+            <input type="button" class="button" onclick="chooseOperator('+')" value="+"><br>
+            
+            
+            <input type="button" class="button" onclick="dot('.')" value=".">
+            <input type="button" class="button" onclick="chooseNumber('0')" value="0">
+            <input type="button" class="equal" onclick="compute()" value="=">
+        </form>
+    </div>
+
+    <script>
+        let firstValue = "";
+        let secondValue = "";
+        let fillingOutFirstvalue = true;
+        let chosenOperator = "";
+        let totalValue = "";
+        let percentage = "";
+        //let point = "";
+
+        function chooseOperator(operator){
+            chosenOperator = operator;
+        }
+
+       /** function dot() {
+            document.querySelector(".display").value = point;
+            point = ".";
+        }
+        **/
+
+
+        function perc() {
+            percentage = (firstValue * secondValue) / 100;
+            document.querySelector(".display").value = percentage;
+        }
+
+        function chooseNumber(number) {
+            if (chosenOperator === "") {
+                firstValue += number;
+                document.querySelector(".display").value = firstValue;
+            } else{
+                secondValue += number;
+                document.querySelector(".display").value = secondValue;
+            }
+        }
+
+
+        function compute(){
+            if (chosenOperator === '+') {
+                totalValue = Number(firstValue) + Number(secondValue);
+                document.querySelector(".display").value = totalValue;
+            }else if (chosenOperator === '-') {
+                totalValue = Number(firstValue) - Number(secondValue);
+                document.querySelector(".display").value = totalValue;
+            }else if (chosenOperator === '*') {
+                totalValue = Number(firstValue) * Number(secondValue);
+                document.querySelector(".display").value = totalValue;
+            }else if (chosenOperator === '/') {
+                totalValue = Number(firstValue) / Number(secondValue);
+                document.querySelector(".display").value = totalValue;
+            }else if (chosenOperator === '%') {
+                perc()
+            }
+
+            firstValue = totalValue;
+            secondValue = "";
+        }
+
+
+        function allClear(){
+            document.querySelector(".display").value = "";
+            firstValue = "";
+            secondValue = "";
+            chosenOperator = "";
+            totalValue = "";
+        }
+
+
+    </script>
+</body>
+</html>
